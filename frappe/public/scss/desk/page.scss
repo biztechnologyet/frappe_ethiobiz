@@ -96,7 +96,7 @@
 }
 
 .page-head {
-	z-index: 25;
+	z-index: 100;
 	position: sticky;
 	top: var(--navbar-height);
 	background: var(--bg-color);
@@ -111,6 +111,11 @@
 		padding: 8px 0px;
 		overflow: visible;
 	}
+}
+
+.page-body {
+	position: relative;
+	z-index: 1;
 }
 
 /* BISMALLAH: Ensure Form cards allow sticky tabs to stick */

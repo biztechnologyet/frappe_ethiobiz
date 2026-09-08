@@ -102,10 +102,123 @@
 	background: var(--bg-color);
 	margin-bottom: 5px;
 	transition: 0.5s top;
+	min-height: var(--page-head-height);
+	height: auto;
 	.page-head-content {
-		height: var(--page-head-height);
+		min-height: var(--page-head-height);
+		height: auto;
 		padding: 8px 0px;
 	}
+}
+
+/* BISMALLAH: Permanent Frappe Core 2-Tier Document Form Header Layout */
+body[data-route^="Form"] .page-head,
+[data-page-route^="Form"] .page-head,
+.form-page .page-head,
+.page-head.eb-doc-head {
+	min-height: 82px;
+	height: auto;
+	top: var(--navbar-height);
+	overflow: visible;
+
+	.page-head-content {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		min-height: auto;
+		height: auto;
+		padding: 8px 16px 6px;
+		gap: 4px;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.page-title {
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		flex: 1 1 100%;
+		margin: 0 0 2px 0;
+		padding: 0;
+		float: none;
+
+		.title-area {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			flex: 1 1 auto;
+			position: relative;
+			overflow: hidden;
+
+			.title-text {
+				max-width: calc(100% - 95px);
+				min-width: 0;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				flex: 0 1 auto;
+				cursor: default;
+			}
+		}
+	}
+
+	.page-actions {
+		width: 100%;
+		max-width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 8px;
+		margin-top: 4px;
+		padding-top: 6px;
+		border-top: 1px solid var(--border-color);
+		flex-wrap: wrap;
+		float: none;
+	}
+}
+
+@media (max-width: 768px) {
+	body[data-route^="Form"] .page-head,
+	[data-page-route^="Form"] .page-head,
+	.form-page .page-head,
+	.page-head.eb-doc-head {
+		.page-head-content {
+			padding: 6px 10px 4px;
+		}
+		.page-title .title-area .title-text {
+			font-size: 1.1rem;
+			max-width: calc(100% - 85px);
+		}
+		.page-actions {
+			justify-content: flex-start;
+			gap: 6px;
+			.btn {
+				padding: 4px 8px;
+				font-size: 12px;
+			}
+		}
+	}
+}
+
+.page-head.eb-doc-head .title-area.eb-title-expanded .title-text,
+body[data-route^="Form"] .page-head .title-area.eb-title-expanded .title-text,
+.eb-title-expanded .title-text {
+	white-space: normal !important;
+	word-break: break-word !important;
+	overflow-y: auto !important;
+	max-height: 240px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 1 1 100% !important;
+	background: var(--card-bg) !important;
+	padding: 8px 12px !important;
+	margin: 6px 0 6px 0 !important;
+	border-radius: 8px !important;
+	border: 1.5px solid var(--primary-color, #008080) !important;
+	box-shadow: 0 4px 16px rgba(0, 128, 128, 0.15) !important;
+	display: block !important;
+	position: relative !important;
+	z-index: 50 !important;
 }
 
 .page-form {

@@ -111,6 +111,13 @@
 	}
 }
 
+/* BISMALLAH: Ensure Form cards allow sticky tabs to stick */
+body[data-route^="Form"] .layout-main-section.frappe-card,
+[data-page-route^="Form"] .layout-main-section.frappe-card,
+.form-page .layout-main-section.frappe-card {
+	overflow: visible !important;
+}
+
 /* BISMALLAH: Permanent Frappe Core 2-Tier Document Form Header Layout */
 body[data-route^="Form"] .page-head,
 [data-page-route^="Form"] .page-head,

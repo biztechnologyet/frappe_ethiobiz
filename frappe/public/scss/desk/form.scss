@@ -452,13 +452,16 @@
 	}
 }
 .form-tab-content {
-	scroll-margin-top: calc(var(--navbar-height) + 52px);
+	scroll-margin-top: calc(var(--eb-tabs-sticky-top, calc(var(--navbar-height) + 84px)) + 52px);
+	position: relative;
+	z-index: 1;
 }
-.form-tabs-sticky-up {
-	top: calc(var(--navbar-height) - 1px);
+.form-tabs-list {
+	top: var(--eb-tabs-sticky-top, calc(var(--navbar-height) + 84px - 1px));
 }
+.form-tabs-sticky-up,
 .form-tabs-sticky-down {
-	top: calc(var(--navbar-height) + var(--page-head-height) - 1px);
+	top: var(--eb-tabs-sticky-top, calc(var(--navbar-height) + 84px - 1px)) !important;
 }
 
 .progress-area {
